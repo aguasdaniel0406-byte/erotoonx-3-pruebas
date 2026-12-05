@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EroToonX 2.9 · Demo pública</title>
+<style>
+:root{color-scheme:dark;--bg:#101115;--panel:#191b20;--panel2:#22252d;--line:#323540;--text:#f1f2f5;--muted:#a7a9b7;--accent:#fa547c;--accentText:#161117;--ok:#58d68d;--warn:#f5b041;--danger:#ef5350;--radius:12px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)}a{text-decoration:none;color:inherit}button,input,select{font:inherit}
+button{border:1px solid transparent;background:var(--accent);color:var(--accentText);padding:.7rem 1rem;border-radius:10px;font-weight:800;cursor:pointer}button.ghost{background:var(--panel2);color:var(--text);border-color:var(--line)}
+.wrap{max-width:1380px;margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(16,17,21,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .in{display:flex;align-items:center;gap:14px;padding:12px 0}.brand{font-size:1.5rem;font-weight:900;letter-spacing:.5px}.brand span{color:var(--accent)}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{padding:.6rem .85rem;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:.92rem}
+.tools{margin-left:auto;display:flex;gap:10px;align-items:center}.search{min-width:260px;max-width:340px;width:100%;background:var(--panel);border:1px solid var(--line);padding:.72rem .9rem;border-radius:10px;color:var(--text)}
+.notice-strip{background:linear-gradient(90deg,#2b1119,#111217);border-bottom:1px solid #4a2734}.notice-strip .in{padding:10px 0;font-size:.93rem;color:#f8c8d4;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:18px}.main{min-width:0}.sidebar{display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.hero{padding:16px 18px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.hero h1{margin:0;font-size:1.35rem}.hero p{margin:6px 0 0;color:var(--muted)}
+.ad{border:1px dashed #8a4f61;background:linear-gradient(180deg,#261720,#1b1b22);border-radius:14px;color:#f6d1db;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:800;letter-spacing:.4px}
+.ad small{display:block;color:#d9a9b8;font-weight:600;letter-spacing:0}
+.ad.top{min-height:90px}.ad.side{min-height:250px}.ad.infeed{min-height:120px}.ad.reader{min-height:100px}.ad.footer{min-height:90px}.ad.compact{min-height:72px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line)}.chip{padding:.55rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:.9rem;font-weight:700;color:var(--muted)}.chip.active{background:rgba(250,84,124,.15);color:#ffd4de;border-color:#9b4459}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding:16px}.card{background:#171920;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.cover{aspect-ratio:3/4;background:linear-gradient(135deg,#2b2f3a,#424757);display:flex;align-items:end;justify-content:start;padding:10px;font-size:.8rem;font-weight:900;color:#fff}.count{margin-left:auto;background:rgba(0,0,0,.68);padding:.3rem .45rem;border-radius:999px;font-size:.78rem}.meta{padding:10px}.title{font-size:.95rem;font-weight:800;line-height:1.25;margin-bottom:4px}.sub{font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.tag{font-size:.72rem;border:1px solid var(--line);background:var(--panel2);padding:.22rem .45rem;border-radius:999px;color:#d4d6dd}
+.section-title{padding:0 18px 14px;font-size:1rem;font-weight:900}.reader-view{display:none}.reader-head{padding:16px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.reader-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.badge{padding:.45rem .7rem;border-radius:999px;background:rgba(88,214,141,.15);border:1px solid rgba(88,214,141,.4);color:#bdf2d0;font-size:.84rem;font-weight:800}
+.pages{padding:0 16px 18px}.page{margin:0 auto 14px;max-width:840px;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:#0f1014}.pageimg{aspect-ratio:10/14;background:linear-gradient(180deg,#343948,#232733);display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:900;color:#eef1f7}.pagecap{padding:10px 12px;color:var(--muted);font-size:.9rem}
+.side-card{padding:14px}.side-card h3{margin:0 0 10px;font-size:1rem}.list{display:flex;flex-direction:column;gap:8px}.list-item{display:flex;justify-content:space-between;gap:8px;padding:.65rem .75rem;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+.footer{margin:22px 0 28px}.legal{padding:16px 18px;font-size:.92rem;color:var(--muted);line-height:1.55}.legal strong{color:var(--text)}
+.overlay{position:fixed;inset:0;background:rgba(8,8,11,.82);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}.modal{width:min(680px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#20131a,#17191f)}.modal-head h2{margin:0;font-size:1.45rem}.modal-body{padding:18px 20px}.modal-body p{margin:0 0 12px;color:var(--muted);line-height:1.6}.checks{display:grid;gap:10px;margin:14px 0}.check{padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}.check strong{display:block;margin-bottom:4px}.modal-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 20px}.fine{font-size:.82rem;color:var(--muted);margin-top:12px}
+.hidden{display:none!important}
+@media (max-width:1150px){.layout{grid-template-columns:1fr}.sidebar{order:-1}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.topbar .in{flex-wrap:wrap}.tools{width:100%;margin-left:0}.search{max-width:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:flex-start}.modal-head h2{font-size:1.2rem}}
+</style>
+</head>
+<body><div style="padding:10px 16px;background:#232735;color:#fff;text-align:center;font:600 13px system-ui">ENTORNO DE PRUEBA · Datos ficticios · No conectado a producción</div>
+<div class="overlay" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="ageTitle">Contenido solo para adultos (+18)</h2>
+    </div>
+    <div class="modal-body">
+      <p>Este sitio contiene <strong>cómics e ilustraciones para adultos</strong>. Para entrar, debes confirmar que eres mayor de edad según las leyes de tu país y que deseas ver este tipo de contenido.</p>
+      <div class="checks">
+        <div class="check"><strong>Mayoría de edad</strong>Confirmas que tienes 18 años o más.</div>
+        <div class="check"><strong>Contenido para adultos</strong>Entiendes que el sitio contiene material erótico y solo debe ser visto por adultos.</div>
+        <div class="check"><strong>Uso personal</strong>No compartirás el contenido con menores ni desde dispositivos de uso infantil.</div>
+      </div>
+      <p class="fine">Demo de interfaz: este aviso es visual. En producción debe reforzarse desde servidor con verificación de edad, consentimiento y cumplimiento legal según tu país.</p>
+    </div>
+    <div class="modal-actions">
+      <button id="acceptAge">Soy mayor de 18 · Entrar</button>
+      <button class="ghost" id="rejectAge">Soy menor de 18 · Salir</button>
+    </div>
+  </div>
+</div>
+
+<div id="siteContent" inert hidden>
+<header class="topbar">
+  <div class="wrap in">
+    <div class="brand">ERO<span>TOON</span>X</div>
+    <nav class="nav">
+      <a href="#" data-home>Inicio</a>
+      <a href="#">Categorías</a>
+      <a href="#">Series</a>
+      <a href="#">Artistas</a>
+      <a href="#">Más vistos</a>
+    </nav>
+    <div class="tools">
+      <input class="search" placeholder="Buscar cómics, artistas o etiquetas...">
+      <button class="ghost" id="themeBtn">Modo</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="layout" id="homeView">
+    <main class="main">
+      <section class="panel hero">
+        <div>
+          <h1>Últimos cómics</h1>
+          <p>Catálogo estilo ToonX / ChochoX / VerComics con lector continuo.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button data-open-reader>Seguir leyendo</button>
+          <button class="ghost">Favoritos</button>
+        </div>
+      </section>
+
+      <section class="ad top" aria-label="Espacio publicitario superior">
+        <div>
+          ANUNCIO SUPERIOR 970 × 90
+          <small>Ideal para banner principal o red publicitaria</small>
+        </div>
+      </section>
+
+      <section class="panel filters">
+        <span class="chip active">Recientes</span>
+        <span class="chip">Más leídos</span>
+        <span class="chip">Completados</span>
+        <span class="chip">Parodias</span>
+        <span class="chip">Romance</span>
+        <span class="chip">Fantasia</span>
+        <span class="chip">Sin censura</span>
+      </section>
+
+      <section class="panel">
+        <div class="grid" id="comicGrid"></div>
+      </section>
+
+      <section class="ad infeed" aria-label="Espacio publicitario entre listados" style="margin-top:16px;">
+        <div>
+          ANUNCIO ENTRE CÓMICS
+          <small>Banner nativo / intermedio dentro del catálogo</small>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:16px;">
+        <div class="section-title">Recomendados para ti</div>
+        <div class="grid" id="comicGrid2"></div>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <section class="ad side" aria-label="Espacio publicitario lateral">
+        <div>
+          ANUNCIO LATERAL 300 × 250
+          <small>Ideal para sticky ad, afiliados o house ads</small>
+        </div>
+      </section>
+      
+      <section class="panel side-card">
+        <h3>Secciones rápidas</h3>
+        <div class="list">
+          <div class="list-item"><span>Populares del día</span><span>24</span></div>
+          <div class="list-item"><span>Actualizados</span><span>11</span></div>
+          <div class="list-item"><span>Favoritos</span><span>8</span></div>
+          <div class="list-item"><span>Denuncias</span><span>Privado</span></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="reader-view" id="readerView">
+    <section class="panel reader-head">
+      <div>
+        <div style="font-size:1.2rem;font-weight:900">Academia Nocturna · Capítulo 12</div>
+        <div style="color:var(--muted);margin-top:4px">Modo de lectura continua, páginas en carrusel vertical.</div>
+      </div>
+      <div class="reader-tools">
+        <span class="badge">Lectura continua</span>
+        <button class="ghost" id="backHome">Volver al catálogo</button>
+      </div>
+    </section>
+
+    <section class="ad reader" style="margin:16px 0;" aria-label="Espacio publicitario dentro del lector">
+      <div>
+        ANUNCIO DENTRO DEL LECTOR
+        <small>Ideal después de portada o entre bloques de páginas</small>
+      </div>
+    </section>
+
+    <section class="pages" id="pages"></section>
+
+    <section class="ad reader" style="margin:0 0 18px;" aria-label="Espacio publicitario final del lector">
+      <div>
+        ANUNCIO FINAL DEL CAPÍTULO
+        <small>Llamado a suscripción, membresía o banner final</small>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <section class="ad footer" aria-label="Espacio publicitario inferior">
+      <div>
+        ANUNCIO FOOTER 970 × 90
+        <small>Último bloque publicitario del sitio</small>
+      </div>
+    </section>
+    <section class="panel legal" style="margin-top:16px;">© EroToonX · Demostración. Términos de uso, privacidad y contacto legal pendientes de publicación.</section>
+  </footer>
+</div>
+</div>
+
+<script>
+const comics=[
+  {title:'Academia Nocturna',artist:'R. Valen',pages:36,tags:['Serie','Romance','Campus']},
+  {title:'Secretos del Penthouse',artist:'Mika N.',pages:28,tags:['Lujo','Drama']},
+  {title:'Vecina de Medianoche',artist:'Kori Studio',pages:42,tags:['Urbano','Comedia']},
+  {title:'Tentación Pixel',artist:'Hexa Art',pages:19,tags:['Gamer','Parodia']},
+  {title:'Pacto Carmesí',artist:'Shiro V',pages:31,tags:['Fantasia','Demonios']},
+  {title:'Vacaciones Prohibidas',artist:'L. Monte',pages:24,tags:['Viaje','Verano']}
+];
+const covers=['Portada 01','Portada 02','Portada 03','Portada 04','Portada 05','Portada 06'];
+function renderGrid(elId,data){
+  const el=document.getElementById(elId);
+  el.innerHTML=data.map((c,i)=>`<article class="card"><a href="#" data-open-reader><div class="cover">${covers[i%covers.length]}<span class="count">${c.pages} págs</span></div><div class="meta"><div class="title">${c.title}</div><div class="sub"><span>${c.artist}</span><span>Completo</span></div><div class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div></a></article>`).join('');
+}
+renderGrid('comicGrid',comics); renderGrid('comicGrid2',comics.slice().reverse());
+const pages=document.getElementById('pages');
+pages.innerHTML=Array.from({length:6},(_,i)=>`<article class="page"><div class="pageimg">Página ${i+1}</div><div class="pagecap">Página ${i+1} · Lectura continua</div></article>${i===1||i===4?'<section class="ad compact" style="margin:0 auto 14px;max-width:840px;"><div>ANUNCIO ENTRE PÁGINAS<small>Espacio opcional para monetizar el lector sin romper la lectura</small></div></section>':''}`).join('');
+const homeView=document.getElementById('homeView'); const readerView=document.getElementById('readerView');
+function openReader(){homeView.style.display='none';readerView.style.display='block';window.scrollTo({top:0,behavior:'smooth'});} 
+function goHome(){readerView.style.display='none';homeView.style.display='grid';window.scrollTo({top:0,behavior:'smooth'});} 
+document.querySelectorAll('[data-open-reader]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();openReader();}));
+document.querySelectorAll('[data-home]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();goHome();}));
+document.getElementById('backHome').addEventListener('click',goHome);
+const ageGate=document.getElementById('ageGate');
+const siteContent=document.getElementById('siteContent');
+function unlockSite(){ageGate.classList.add('hidden');siteContent.hidden=false;siteContent.inert=false;}
+document.getElementById('acceptAge').addEventListener('click',()=>{try{localStorage.setItem('erotoonx_age_ok','1')}catch(e){} unlockSite();});
+document.getElementById('rejectAge').addEventListener('click',()=>{window.location.href='about:blank';});
+try{if(localStorage.getItem('erotoonx_age_ok')==='1'){unlockSite()}}catch(e){}
+document.getElementById('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('light')});
+</script>
+</body>
+</html>
